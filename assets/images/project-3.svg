@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="hsl(190,60%,18%)"/>
+      <stop offset="1" stop-color="hsl(230,25%,11%)"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <g stroke="hsl(190,95%,60%)" stroke-width="2" fill="none" opacity="0.85">
+    <polyline points="60,300 140,220 220,260 300,150 380,200 460,120 540,170"/>
+    <line x1="60" y1="330" x2="540" y2="330"/>
+    <line x1="60" y1="330" x2="60" y2="80"/>
+  </g>
+  <text x="300" y="210" text-anchor="middle" font-family="Poppins, sans-serif" font-size="26" font-weight="600" fill="#fff">算法可视化</text>
+</svg>

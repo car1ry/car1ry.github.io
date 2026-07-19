@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shuangle Li · Homepage</title>
+  <meta name="description" content="Shuangle Li - 个人主页" />
+
+  <link rel="shortcut icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
+
+  <link rel="stylesheet" href="./assets/css/style.css?v=15" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- 流体动画背景 -->
+  <canvas id="fluid-canvas"></canvas>
+
+  <!-- ================= 首屏 INTRO ================= -->
+  <section id="intro">
+    <div class="intro-inner">
+      <div class="intro-avatar">
+        <img src="./me.jpg" alt="Shuangle Li" />
+      </div>
+      <h1 class="intro-name">Shuangle Li</h1>
+      <p class="intro-tagline">Master Student at UESTC · Multimodal &amp; Spatial Intelligence</p>
+      <button id="start-btn" class="start-btn">
+        <span>PRESS START</span>
+      </button>
+      <p class="intro-hint">点击进入 / scroll to enter</p>
+    </div>
+  </section>
+
+  <!-- ================= 内容区 CONTENT ================= -->
+  <div id="content" class="hidden">
+    <main>
+      <!-- 侧边栏 -->
+      <aside class="sidebar" data-sidebar>
+        <div class="sidebar-info">
+          <figure class="avatar-box">
+            <img src="./me.jpg" alt="Shuangle Li" width="80" />
+          </figure>
+          <div class="info-content">
+            <h1 class="name">李爽乐</h1>
+            <p class="title">电子科技大学 计算机技术 全日制专业硕士</p>
+          </div>
+          <button class="info_more-btn" data-sidebar-btn>
+            <span>Show Contacts</span>
+            <ion-icon name="chevron-down"></ion-icon>
+          </button>
+        </div>
+
+        <div class="sidebar-info_more">
+          <div class="separator"></div>
+          <ul class="contacts-list">
+            <li class="contact-item">
+              <div class="icon-box"><ion-icon name="mail-outline"></ion-icon></div>
+              <div class="contact-info">
+                <p class="contact-title">Email</p>
+                <a href="mailto:shuangleli@std.uestc.edu.cn" class="contact-link">shuangleli@std.uestc.edu.cn</a>
+              </div>
+            </li>
+            <li class="contact-item">
+              <div class="icon-box"><ion-icon name="logo-github"></ion-icon></div>
+              <div class="contact-info">
+                <p class="contact-title">GitHub</p>
+                <a href="https://github.com/setsaile" class="contact-link" target="_blank" rel="noopener">https://github.com/setsaile</a>
+              </div>
+            </li>
+            <li class="contact-item">
+              <div class="icon-box"><ion-icon name="calendar-outline"></ion-icon></div>
+              <div class="contact-info">
+                <p class="contact-title">Birthday</p>
+                <time datetime="2002-09-01">Nov 25, 2001</time>
+              </div>
+            </li>
+            <li class="contact-item">
+              <div class="icon-box"><ion-icon name="location-outline"></ion-icon></div>
+              <div class="contact-info">
+                <p class="contact-title">Location</p>
+                <address>Chengdu, China</address>
+              </div>
+            </li>
+          </ul>
+
+          <div class="separator"></div>
+          <ul class="social-list">
+            <li class="social-item"><a href="#" class="social-link"><ion-icon name="logo-github"></ion-icon></a></li>
+            <li class="social-item"><a href="#" class="social-link"><ion-icon name="logo-linkedin"></ion-icon></a></li>
+            <li class="social-item"><a href="#" class="social-link"><ion-icon name="logo-wechat"></ion-icon></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- 主内容 -->
+      <div class="main-content">
+        <nav class="navbar">
+          <ul class="navbar-list">
+            <li class="navbar-item"><button class="navbar-link active" data-nav-link>About</button></li>
+            <li class="navbar-item"><button class="navbar-link" data-nav-link>Education</button></li>
+            <li class="navbar-item"><button class="navbar-link" data-nav-link>Internship</button></li>
+            <li class="navbar-item"><button class="navbar-link" data-nav-link>Projects</button></li>
+            <li class="navbar-item"><button class="navbar-link" data-nav-link>Publications</button></li>
+            <li class="navbar-item"><button class="navbar-link" data-nav-link>Awards</button></li>
+          </ul>
+        </nav>
+
+        <!-- About -->
+        <article class="about active" data-page="about">
+          <header><h2 class="h2 article-title">About me</h2></header>
+          <section class="about-text">
+            <p>你好，我是 李爽乐，电子科技大学计算机技术硕士在读。我专注于多模态学习、3DGS 三维重建与空间智能方向的研究，希望让AI像人一样感知、理解并重建三维世界。</p>
+            <p>科研之外，我还喜欢用足球、乒乓球等运动保持活力；也期待与更多同学交流想法，共同进步！</p>
+          </section>
+          <section class="service">
+            <h3 class="h3 service-title">技能与方向</h3>
+            <ul class="service-list">
+              <li class="service-item">
+                <div class="service-icon-box"><ion-icon name="layers-outline"></ion-icon></div>
+                <div class="service-content-box">
+                  <h4 class="h4 service-item-title">多模态学习</h4>
+                  <p class="service-item-text">跨模态表征学习与语义对齐、时序多模态建模与对齐。</p>
+                </div>
+              </li>
+              <li class="service-item">
+                <div class="service-icon-box"><ion-icon name="cube-outline"></ion-icon></div>
+                <div class="service-content-box">
+                  <h4 class="h4 service-item-title">3D 重建与空间智能</h4>
+                  <p class="service-item-text">点云处理、视觉 SLAM、3DGS 三维重建与位姿估计。</p>
+                </div>
+              </li>
+              <li class="service-item">
+                <div class="service-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
+                <div class="service-content-box">
+                  <h4 class="h4 service-item-title">视觉建模</h4>
+                  <p class="service-item-text">多粒度视觉建模：目标检测、实例分割、3D 检测等。</p>
+                </div>
+              </li>
+              <li class="service-item">
+                <div class="service-icon-box"><ion-icon name="code-slash-outline"></ion-icon></div>
+                <div class="service-content-box">
+                  <h4 class="h4 service-item-title">工程能力</h4>
+                  <p class="service-item-text">Python / C++、PyTorch、Linux / Shell / Git、ROS / ROS2。</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </article>
+
+        <!-- Education -->
+        <article class="education" data-page="education">
+          <header><h2 class="h2 article-title">Education</h2></header>
+          <section class="timeline">
+            <div class="title-wrapper">
+              <div class="icon-box"><ion-icon name="school-outline"></ion-icon></div>
+              <h3 class="h3">教育经历</h3>
+            </div>
+            <ol class="timeline-list">
+              <li class="timeline-item">
+                <div class="edu-head">
+                  <img class="edu-logo" src="./UESTC.png" alt="UESTC" />
+                  <div class="edu-info">
+                    <div class="edu-title-row">
+                      <h4 class="h4 timeline-item-title">电子科技大学（985）</h4>
+                      <span class="edu-date">2024.09 — 2027.06</span>
+                    </div>
+                    <p class="edu-major">计算机技术 · 计算机科学与工程学院 · 全日制专业硕士</p>
+                  </div>
+                </div>
+                <p class="timeline-text">• 研究方向：多模态学习，第一视角视频理解，多模态融合感知，具身智能，空间感知，3D 重建等。</p>
+                <p class="timeline-text">• 科研成果：在 ACMMM、CVPR、ICME 等知名国际会议上均发表学术论文；获得 2025 ACMMM 国际会议多模态人机交互错误检测识别大赛冠军（赛道 2，第一参赛人）；优秀研究生学业奖学金。</p>
+              </li>
+              <li class="timeline-item">
+                <div class="edu-head">
+                  <img class="edu-logo" src="./NUAA.png" alt="NUAA" />
+                  <div class="edu-info">
+                    <div class="edu-title-row">
+                      <h4 class="h4 timeline-item-title">南京航空航天大学（211）</h4>
+                      <span class="edu-date">2020.09 — 2024.06</span>
+                    </div>
+                    <p class="edu-major">人工智能 · 计算机科学与技术学院 · 工学学士</p>
+                  </div>
+                </div>
+                <p class="timeline-text">• 主要荣誉：优秀毕业设计，多次获学业奖学金一等奖，优秀学生奖学金，校级院际杯足球比赛冠军。</p>
+              </li>
+            </ol>
+          </section>
+        </article>
+
+        <!-- Internship -->
+        <article class="internship" data-page="internship">
+          <header><h2 class="h2 article-title">Internship</h2></header>
+          <section class="timeline">
+            <div class="title-wrapper">
+              <div class="icon-box"><ion-icon name="briefcase-outline"></ion-icon></div>
+              <h3 class="h3">实习经历</h3>
+            </div>
+            <ol class="timeline-list">
+              <li class="timeline-item">
+                <div class="edu-head">
+                  <img class="edu-logo" src="./huawei.png" alt="Huawei" />
+                  <div class="edu-info">
+                    <div class="edu-title-row">
+                      <h4 class="h4 timeline-item-title">华为技术有限公司杭州研究所</h4>
+                      <span class="edu-date">2026.06 — 至今</span>
+                    </div>
+                    <p class="edu-major">2012 实验室 · 多模态空间算法实习生 · 研究方向：3DGS 重建与补全</p>
+                  </div>
+                </div>
+                <p class="timeline-text">• 围绕 3D Gaussian Splatting（3DGS）重建后的三维场景展开研究，聚焦场景中关键主体的实例级提取与高质量分离。</p>
+                <p class="timeline-text">• 设计主体感知的实例分割与抠取流程，从大规模高斯点云中精准分离目标物体，保留几何细节与外观一致性。</p>
+                <p class="timeline-text">• 对抠取出的主体区域执行物体级 inpainting，重建被遮挡 / 缺失部分，实现单物体级别的几何与纹理优化。</p>
+                <p class="timeline-text">• 构建模块化修复管线，结合多视角参考与先验信息，显著提升补全质量与渲染保真度，支撑场景编辑、新视角合成等下游任务。</p>
+                <p class="timeline-text">• 输出可复用算法组件，配合团队完成定量指标评测与可视化验证，推动方案在业务侧落地。</p>
+              </li>
+            </ol>
+          </section>
+        </article>
+
+        <!-- Projects（含视频） -->
+        <article class="projects" data-page="projects">
+          <header><h2 class="h2 article-title">Projects</h2></header>
+          <section class="projects-wrap">
+            <ul class="filter-list">
+              <li class="filter-item"><button class="active" data-filter-btn>All</button></li>
+              <li class="filter-item"><button data-filter-btn>复合本体机器人</button></li>
+              <li class="filter-item"><button data-filter-btn>空间感知</button></li>
+            </ul>
+
+            <ul class="project-list">
+              <!-- 项目 1：狗臂协同快递复合本体机器人（含视频） -->
+              <li class="project-item active" data-filter-item data-category="复合本体机器人">
+                <div class="project-card">
+                  <div class="project-video">
+                    <video controls poster="./dog-arm-poster.jpg?v=4" preload="metadata">
+                      <source src="./dog-arm-robot.mp4?v=2" type="video/mp4" />
+                      你的浏览器不支持 video 标签
+                    </video>
+                  </div>
+                  <p class="video-hint">提示：可先放大后播放</p>
+                  <div class="project-body">
+                    <h3 class="project-title">狗臂协同快递复合本体机器人</h3>
+                    <p class="project-category">企业横向 · 学生骨干 · 2025.12 — 2026.03</p>
+                    <p class="project-desc"><b>项目介绍：</b>面向智能快递取件场景，开发基于 UnitreeGO2 四足机器人与方舟无限机械臂协同的移动操作系统，实现四足平台搭载机械臂的复合本体协同作业。</p>
+                    <p class="project-desc"><b>负责内容：</b>负责方舟无限机械臂视觉抓取模块开发，基于 RealSense D435i RGB-D 相机构建视觉感知系统并完成 Eye-in-Hand 手眼标定，实现相机与机械臂坐标系对齐；结合 YOLO + SAM 进行目标检测与分割，并利用 GraspNet 预测抓取点、夹爪姿态（RPY）及抓取力度，通过 ROS 控制机械臂自主抓取执行。</p>
+                    <p class="project-desc"><b>项目成果：</b>实现语音驱动的人机交互与多用户语音识别；基于 SLAM 完成室内自主导航与目标点到达；设计任务记忆机制以支持任务中断后的状态恢复；结合视觉抓取模块，实现对外卖、快递、雨伞、饮料等多类物体的自主抓取。</p>
+                  </div>
+                </div>
+              </li>
+
+              <!-- 项目 2：第一人称视角多模态空间感知与建模（仅内容） -->
+              <li class="project-item active" data-filter-item data-category="空间感知">
+                <div class="project-card">
+                  <div class="project-body project-body-text">
+                    <h3 class="project-title">第一人称视角多模态空间感知与建模方法研究</h3>
+                    <p class="project-category">省部级纵向科研项目 · 学生骨干 · 2025.11 — 2026.02</p>
+                    <p class="project-desc"><b>项目介绍：</b>面向机器人巡检与移动感知场景，开发拟物体场景感知模块，对运动轨迹中的环境进行实时感知，实现物体识别、3D BoundingBox 估计及物体功能关系建模，构建具备语义理解能力的场景表示。</p>
+                    <p class="project-desc"><b>负责内容：</b>负责基于 ORB_SLAM3 构建环境轨迹采集系统，实现 RGB-D 数据与相机位姿同步获取；基于多视角 3D 目标检测与框融合算法完成场景物体建模，采用 Qwen3-VL-Plus 构建 SceneGraph 实现场景关系建模。</p>
+                    <p class="project-desc"><b>项目成果：</b>系统成功部署于四足机器人平台，能够随机器人运动实时感知环境，完成三维场景重建与开放词汇的 3D 物体检测；基于 SceneGraph 构建物体之间的语义与功能关系，实现如“键盘用于电脑输入”等使用关系的表达。</p>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </article>
+
+        <!-- Publications -->
+        <article class="publications" data-page="publications">
+          <header><h2 class="h2 article-title">Publications</h2></header>
+          <section class="papers">
+            <div class="title-wrapper">
+              <div class="icon-box"><ion-icon name="document-text-outline"></ion-icon></div>
+              <h3 class="h3">论文经历</h3>
+            </div>
+
+            <ul class="paper-list">
+              <li class="paper-card">
+                <div class="paper-top">
+                  <div class="paper-fig"><img src="./26mm.jpg" alt="PPGED framework" loading="lazy" /></div>
+                  <div class="paper-meta">
+                    <h4 class="paper-title">Online Error Detection with Procedural Probabilistic Graph in Egocentric Video Stream</h4>
+                    <p class="paper-venue">ACM MM 2026 <span class="ccf ccf-a">CCF-A</span> <span class="author">学生第一作者</span></p>
+                  </div>
+                </div>
+                <p class="paper-desc">针对第一视角视频中的在线流程错误检测（EOED）问题，提出 PPGED 框架，利用参数化记忆机制增强在线特征表示，并结合联合概率建模与动作转移图构建实现流程建模，在在线与离线设置下均取得 SOTA 性能。</p>
+              </li>
+
+              <li class="paper-card">
+                <div class="paper-top">
+                  <div class="paper-fig"><img src="./26ICME.jpg" alt="ATOT framework" loading="lazy" /></div>
+                  <div class="paper-meta">
+                    <h4 class="paper-title">Action Transition with Optimal Transport for Egocentric Procedural Error Detection</h4>
+                    <p class="paper-venue">ICME 2026 <span class="ccf ccf-b">CCF-B</span> <span class="author">第一作者</span></p>
+                  </div>
+                </div>
+                <p class="paper-desc">针对第一视角操作视频的流程错误检测问题，提出 ATOT 框架，通过最优传输建模动作转移，并结合分布一致性约束刻画时空依赖，在 EgoPER、HoloAssist、CaptainCook4D 等数据集上取得 SOTA 性能。</p>
+              </li>
+
+              <li class="paper-card">
+                <div class="paper-top">
+                  <div class="paper-fig"><img src="./26CVPR.jpg" alt="MiVLA framework" loading="lazy" /></div>
+                  <div class="paper-meta">
+                    <h4 class="paper-title">MiVLA: Towards Generalizable Vision-Language-Action Model with Human-Robot Mutual Imitation Pre-training</h4>
+                    <p class="paper-venue">CVPR 2026 findings <span class="ccf ccf-a">CCF-A</span> <span class="author">共同作者</span></p>
+                  </div>
+                </div>
+                <p class="paper-desc">针对视觉-语言-动作模型（VLA）跨机器人泛化能力受限问题，提出 MiVLA 框架，通过人机动作空间对齐与互模仿预训练实现跨本体迁移，有效缓解真机数据稀缺问题，仅需少量真机数据微调即可显著提升性能，在 RoboTwin 仿真环境和真实机器人任务中完成成功率分别提升约 25% 和 14%。</p>
+              </li>
+
+              <li class="paper-card">
+                <div class="paper-top">
+                  <div class="paper-fig"><img src="./25mm.jpg" alt="Multimodal alignment framework" loading="lazy" /></div>
+                  <div class="paper-meta">
+                    <h4 class="paper-title">Multimodal Time Series Alignment for Error Detection in Human Robot Interactions</h4>
+                    <p class="paper-venue">ACM MM 2025 <span class="ccf ccf-a">CCF-A</span> <span class="author">共同第一作者</span></p>
+                  </div>
+                </div>
+                <p class="paper-desc">针对人机交互场景中的多模态交互错误检测问题，构建跨模态时间对齐与窗口聚合机制，结合 LightGBM、MiniRocket 进行时序建模，并在训练过程中通过重采样与类别重加权缓解类别不平衡。</p>
+              </li>
+            </ul>
+          </section>
+        </article>
+
+        <!-- Awards -->
+        <article class="awards" data-page="awards">
+          <header><h2 class="h2 article-title">Awards</h2></header>
+          <section class="timeline">
+            <div class="title-wrapper">
+              <div class="icon-box"><ion-icon name="trophy-outline"></ion-icon></div>
+              <h3 class="h3">获奖经历</h3>
+            </div>
+            <ol class="timeline-list">
+              <li class="timeline-item">
+                <h4 class="h4 timeline-item-title">ACM MM 2025 多模态人机交互错误检测识别大赛 · 冠军</h4>
+                <span>2025</span>
+                <p class="timeline-text">2025 ACM MM 国际会议多模态人机交互错误检测识别大赛冠军（赛道 2，第一参赛人）。</p>
+              </li>
+              <li class="timeline-item">
+                <h4 class="h4 timeline-item-title">优秀研究生学业奖学金</h4>
+                <span>2025</span>
+                <p class="timeline-text">硕士期间学业奖学金。</p>
+              </li>
+              <li class="timeline-item">
+                <h4 class="h4 timeline-item-title">优秀毕业设计</h4>
+                <span>2024</span>
+                <p class="timeline-text">本科毕业设计获评优秀。</p>
+              </li>
+              <li class="timeline-item">
+                <h4 class="h4 timeline-item-title">本科期间荣誉</h4>
+                <span>2020 — 2024</span>
+                <p class="timeline-text">多次获学业奖学金一等奖、优秀学生奖学金；校级院际杯足球比赛冠军。</p>
+              </li>
+            </ol>
+          </section>
+        </article>
+
+        <!-- Contact 已移除 -->
+      </div>
+    </main>
+  </div>
+
+  <script src="./assets/js/script.js"></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

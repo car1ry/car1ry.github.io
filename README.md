@@ -1,96 +1,132 @@
-# Academic Pages
-**Academic Pages is a GitHub Pages template for personal and professional portfolio-oriented websites.**
+# Shuangle Li · Homepage
 
-![Academic Pages template example](images/themes/homepage-light.png "Academic Pages template example")
+流体波浪首屏 + vcard 风格单页内容（教育 / 实习 / 项目 / 论文 / 获奖）。
 
-# Getting Started
+## 预览
+```powershell
+cd C:\Users\admin\Desktop\my-homepage
+python -m http.server 8080
+# 浏览器打开 http://localhost:8080
+```
+直接双击 `index.html` 用 `file://` 打开也可，但建议用上面的本地服务器。
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Click the "Use this template" button in the top right.
-1. On the "New repository" page, enter your public repository name as "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and add your content.
-1. Upload any files (like PDFs, .zip files, etc.) to the `files/` directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
-
-See more info at https://academicpages.github.io/
-
-## Running locally
-
-When you are initially working on your website, it is very useful to be able to preview the changes locally before pushing them to GitHub. To work locally you will need to:
-
-1. Clone the repository and made updates as detailed above.
-
-### Using a different IDE
-1. Make sure you have ruby-dev, bundler, and nodejs installed
-    
-    On most Linux distribution and [Windows Subsystem Linux](https://learn.microsoft.com/en-us/windows/wsl/about) the command is:
-    ```bash
-    sudo apt install ruby-dev ruby-bundler nodejs
-    ```
-    If you see error `Unable to locate package ruby-bundler`, `Unable to locate package nodejs `, run the following:
-    ```bash
-    sudo apt update && sudo apt upgrade -y
-    ```
-    then try run `sudo apt install ruby-dev ruby-bundler nodejs` again.
-
-    On MacOS the commands are:
-    ```bash
-    brew install ruby
-    brew install node
-    gem install bundler
-    ```
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-
-    If you see file permission error like `Fetching bundler-2.6.3.gem ERROR:  While executing gem (Gem::FilePermissionError) You don't have write permissions for the /var/lib/gems/3.2.0 directory.` or `Bundler::PermissionError: There was an error while trying to write to /usr/local/bin.`
-    Install Gems Locally (Recommended):
-    ```bash
-    bundle config set --local path 'vendor/bundle'
-    ```
-    then try run `bundle install` again. If succeeded, you should see a folder called `vendor` and `.bundle`.
-
-1. Run `jekyll serve -l -H localhost` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change to Markdown (*.md) and HTML files, while changes to the core template and configuration (i.e., `_config.yml`) will require stopping and restarting Jekyll.
-    You may also try `bundle exec jekyll serve -l -H localhost` to ensure jekyll to use specific dependencies on your own local machine.
-
-If you are running on Linux it may be necessary to install some additional dependencies prior to being able to run locally: `sudo apt install build-essential gcc make`
-
-## Using Docker
-
-Working from a different OS, or just want to avoid installing dependencies? You can use the provided `Dockerfile` to build a container that will run the site for you if you have [Docker](https://www.docker.com/) installed.
-
-You can build and execute the container by running the following command in the repository:
-
-```bash
-chmod -R 777 .
-docker compose up
+## 文件结构
+```
+my-homepage/
+├─ index.html              所有页面结构（在这里改文字）
+├─ me.jpg                  你的头像照片（首屏 + 侧边栏都用它）
+├─ assets/
+│  ├─ css/style.css        主题色、字体、布局（在这里改配色）
+│  ├─ js/script.js         WebGL 流体动画 + 页面切换 + 交互
+│  ├─ images/              favicon、项目图等占位资源
+│  └─ videos/              放项目演示视频（demo.mp4）
 ```
 
-You should now be able to access the website from `localhost:4000`.
+---
 
-### Using the DevContainer in VS Code
+# 在哪里改文字？
 
-If you are using [Visual Studio Code](https://code.visualstudio.com/) you can use the [Dev Container](https://code.visualstudio.com/docs/devcontainers/containers) that comes with this Repository. Normally VS Code detects that a development container configuration is available and asks you if you want to use the container. If this doesn't happen you can manually start the container by **F1->DevContainer: Reopen in Container**. This restarts your VS Code in the container and automatically hosts your academic page locally on http://localhost:4000. All changes will be updated live to that page after a few seconds.
+## 一、首屏渲染页（流体动画那一页）—— `index.html` 的 `<!-- 首屏 INTRO -->` 段
 
-# Maintenance
+| 内容 | 在 index.html 里找 | 改成什么 |
+|---|---|---|
+| 浏览器标签标题 | `<title>...</title>` | 你的名字 |
+| 头像照片 | `<img src="./me.jpg">`（首屏 `.intro-avatar` 里） | 换成你的照片路径 |
+| 大名字 | `<h1 class="intro-name">` | 你的名字 |
+| 名字下小字 | `<p class="intro-tagline">` | 身份/方向 |
+| 按钮文字 | `<span>PRESS START</span>` | 可改成「进入」等 |
+| 按钮下提示 | `<p class="intro-hint">` | 进入提示 |
 
-Bug reports and feature requests to the template should be [submitted via GitHub](https://github.com/academicpages/academicpages.github.io/issues/new/choose). For questions concerning how to style the template, please feel free to start a [new discussion on GitHub](https://github.com/academicpages/academicpages.github.io/discussions).
+## 二、点进去之后的内容页 —— `index.html` 的 `<!-- 内容区 CONTENT -->` 段
 
-This repository was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License (see LICENSE.md). It is currently being maintained by [Robert Zupko](https://github.com/rjzupkoii) and additional maintainers would be welcomed.
+### 1) 左侧栏（头像/姓名/联系方式）—— `<!-- 侧边栏 -->`
+- 头像：`.avatar-box` 里的 `<img src="./me.jpg">`
+- 姓名：`<h1 class="name">`
+- 头衔：`<p class="title">`
+- 联系方式（邮件/电话/生日/地址）：`<ul class="contacts-list">` 下每个 `<li class="contact-item">`
+- 社交链接：`<ul class="social-list">` 下每个 `.social-item` 的 `href`
 
-## Bugfixes and enhancements
+### 2) 顶部 Tab 导航 —— `<nav class="navbar">`
+- 每个按钮的文字要与对应 `<article>` 的 `data-page` 值对应（见下）。
 
-If you have bugfixes and enhancements that you would like to submit as a pull request, you will need to [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) this repository as opposed to using it as a template. This will also allow you to [synchronize your copy](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) of template to your fork as well.
+### 3) 各内容板块（每块是一个 `<article data-page="xxx">`）
 
-Unfortunately, one logistical issue with a template theme like Academic Pages that makes it a little tricky to get bug fixes and updates to the core theme. If you use this template and customize it, you will probably get merge conflicts if you attempt to synchronize, although [rebasing](https://git-scm.com/docs/git-rebase) the changes from this template will work along with manually [cherry picking](https://git-scm.com/docs/git-cherry-pick) the relevant commits. If you are not comfortable with the Git command line, you can save your various `.yml` configuration files and Markdown files, delete the repository, and fork it again. 
+| 板块 | data-page | 在 index.html 找 | 怎么改 |
+|---|---|---|---|
+| 关于 About | `about` | `<article class="about" data-page="about">` | `.about-text` 段落；`.service-list` 下的技能卡片 |
+| 教育 Education | `education` | `data-page="education"` | `.timeline-list` 下每个 `.timeline-item`：`<h4>` 学校/学位、`<span>` 时间、`<p>` 说明 |
+| 实习 Internship | `internship` | `data-page="internship"` | 同上结构（学校换成公司/岗位） |
+| 项目 Projects | `projects` | `data-page="projects"` | 见下方「项目里加视频/图片」 |
+| 论文 Publications | `publications` | `data-page="publications"` | 同 timeline 结构，`<a>` 可加 Paper/Code 链接 |
+| 获奖 Awards | `awards` | `data-page="awards"` | 同 timeline 结构 |
+| 联系 Contact | `contact` | `data-page="contact"` | 表单占位符文字 |
+
+> 每条经历都是一个 `<li class="timeline-item">`：复制粘贴即可增删条目。
+
+### 4) 项目板块怎么加视频/图片
+在 `data-page="projects"` 的 `<ul class="project-list">` 下：
+
+- **加视频（本地 mp4）**：把视频放到 `assets/videos/`，用
+  ```html
+  <div class="project-video">
+    <video controls poster="./assets/images/project-poster.svg">
+      <source src="./assets/videos/你的视频.mp4" type="video/mp4">
+    </video>
+  </div>
+  ```
+- **加 YouTube/B 站嵌入**：用 `<iframe>`（替换 src 为分享嵌入链接）
+  ```html
+  <div class="project-video"><iframe src="https://www.youtube.com/embed/XXXX" ...></iframe></div>
+  ```
+- **加图片/动图**：
+  ```html
+  <a href="#" class="project-card-link">
+    <figure class="project-img"><img src="./assets/images/xxx.png"></figure>
+    <h3 class="project-title">项目名</h3>
+    <p class="project-category">分类</p>
+  </a>
+  ```
+- 筛选标签（All/Web/AI）：`.filter-list` 下按钮文字 + 项目 `data-category` 对应。
 
 ---
-<div align="center">
-    
-![pages-build-deployment](https://github.com/academicpages/academicpages.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)
-[![GitHub contributors](https://img.shields.io/github/contributors/academicpages/academicpages.github.io.svg)](https://github.com/academicpages/academicpages.github.io/graphs/contributors)
-[![GitHub release](https://img.shields.io/github/v/release/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io/releases/latest)
-[![GitHub license](https://img.shields.io/github/license/academicpages/academicpages.github.io?color=blue)](https://github.com/academicpages/academicpages.github.io/blob/master/LICENSE)
 
-[![GitHub stars](https://img.shields.io/github/stars/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io)
-[![GitHub forks](https://img.shields.io/github/forks/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io/fork)
-</div>
+# 在哪里改配色？—— `assets/css/style.css` 顶部 `:root`
+
+```css
+:root {
+  --bg: hsl(42, 45%, 96%);        /* 米白背景，想更白调到 hsl(0,0%,100%)，更暖调高饱和度 */
+  --surface: ...;                  /* 卡片底 */
+  --accent-1: hsl(190, 95%, 45%);  /* 青色强调 */
+  --accent-2: hsl(265, 85%, 60%);  /* 紫色强调 */
+  --accent-grad: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+}
+```
+改 `--accent-1` / `--accent-2` 的 HSL 即可换主题色（如粉紫 `hsl(320,80%,60%)`、蓝绿 `hsl(160,70%,45%)`）。
+
+流体首屏背景色在 `assets/js/script.js` 的 `config.BACK_COLOR`（当前 `{r:249,g:247,b:240}` 米白），改它要和 `--bg` 保持一致才无缝。
+
+---
+
+# 头像照片
+- 现用 `./me.jpg`（项目根目录，194KB JPEG）。
+- 换图：直接替换 `me.jpg`，或在 `index.html` 把两处 `src="./me.jpg"` 改成新路径。
+- 首屏头像为圆形，侧边栏为方形，会自动裁剪（`object-fit: cover`），建议用接近 1:1 的正方形照片。
+
+---
+
+# 部署到 GitHub Pages
+```powershell
+cd C:\Users\admin\Desktop\my-homepage
+git init
+git add -A
+git commit -m "init homepage"
+git remote add origin https://github.com/你的用户名/你的用户名.github.io.git
+git push -u origin main
+```
+然后仓库 Settings → Pages → Source 选 `main` 分支，几分钟后访问 `https://你的用户名.github.io`。
+
+> 注意：`me.jpg` 在根目录，部署后路径 `https://你的用户名.github.io/me.jpg`，无需改动。
+
+## 已知说明
+- 流体动画需 WebGL（现代浏览器均支持）。
+- 首屏鼠标移动会产生彩色光点；点击「PRESS START」/回车/滚轮进入内容页，进入后流体自动停止以省性能。
