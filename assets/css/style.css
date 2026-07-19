@@ -91,6 +91,7 @@ body { background: var(--bg); color: var(--white-2); overflow-x: hidden; }
   pointer-events: none;
 }
 .intro-inner { text-align: center; padding: 20px; pointer-events: auto; }   /* 按钮区域恢复可点击 */
+#intro.hide .intro-inner { pointer-events: none; }   /* 首屏隐藏后，避免不可见区域继续拦截点击 */
 .intro-avatar {
   width: 130px; height: 130px;
   margin: 0 auto 26px;
@@ -261,6 +262,7 @@ article.active { display: block; animation: fade 0.5s ease backwards; }
 /* 教育经历：校徽 + 标题行 */
 .edu-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
 .edu-logo { width: 38px; height: auto; border-radius: 10px; flex-shrink: 0; background: var(--surface); padding: 4px; box-sizing: border-box; }
+.edu-logo.edu-logo-lg { width: 64px; padding: 6px; }
 .edu-info { min-width: 0; flex: 1; }
 .edu-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .edu-date { color: var(--accent-1); font-size: var(--fs-7); white-space: nowrap; flex-shrink: 0; font-weight: 400; }
@@ -386,7 +388,7 @@ textarea.form-input { min-height: 100px; height: 120px; max-height: 200px; resiz
 }
 @media (min-width: 1250px) {
   main { margin-inline: auto; display: flex; gap: 25px; }
-  .main-content { min-width: 68%; width: 68%; margin: 0; }
+  .main-content { min-width: 68%; width: 68%; margin: 0; padding-top: 70px; }
   .sidebar { position: sticky; top: 60px; max-height: max-content; height: 100%; margin-bottom: 0; padding-top: 60px; }
   .sidebar-info { flex-direction: column; }
   .avatar-box img { width: 150px; height: auto; }
